@@ -194,15 +194,15 @@ button.chip:hover { border-color: var(--accent); }
 .cell.pk { box-shadow: inset 0 0 0 2px var(--accent); animation: pulse 1.2s ease-in-out infinite; }
 .cell.plok { background: color-mix(in srgb, var(--ok) 38%, var(--cell)); box-shadow: inset 0 0 0 1px var(--ok); }
 .cell.plbad { background: color-mix(in srgb, var(--bad) 32%, var(--cell)); box-shadow: inset 0 0 0 1px var(--bad); }
-.cell.land::before { content: "▼"; position: absolute; top: 2%; left: 8%; font-size: max(7px, 1.6cqw); color: var(--accent); }
+.cell.land::before { content: "▼"; position: absolute; top: 2%; left: 8%; font-size: max(6px, 1.4cqw); color: var(--accent); }
 @keyframes pulse { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .cell.pk { animation: none; } }
 .unit { width: 86%; height: 86%; border-radius: 22%; display: grid; align-content: center; justify-items: center; line-height: 1.05; color: var(--on-solid); font-weight: 700; pointer-events: none; }
 .unit.me { background: var(--me); } .unit.foe { background: var(--foe); }
 .unit.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
 .unit.font { border-radius: 40%; }
-.unit b { font-size: max(7.5px, 1.95cqw); font-weight: 700; }
-.unit i { font-style: normal; font-family: var(--font-mono); font-size: max(6px, 1.3cqw); opacity: .9; }
+.unit b { font-size: max(6.5px, 1.7cqw); font-weight: 700; }
+.unit i { font-style: normal; font-family: var(--font-mono); font-size: max(5.5px, 1.12cqw); opacity: .9; }
 .unit i .up { text-decoration: underline; } .unit i .dn { text-decoration: line-through; }
 .unit.tint-lili { box-shadow: 0 0 0 2px var(--t-apex); }
 .unit.fog { background: repeating-linear-gradient(135deg, var(--foe) 0 5px, color-mix(in srgb, var(--foe) 70%, #fff) 5px 10px); }
@@ -260,7 +260,7 @@ button.chip:hover { border-color: var(--accent); }
 'use strict';
 
 // ============================================================ CONFIG (tune here)
-const W = 13, H = 12;                       // board size (cols x rows)
+const W = 15, H = 14;                       // board size (cols x rows)
 const MAX_ROLL = 3, FIRST_TURN_ROLL = 2;
 const TURN_CAP = 400;                       // draw if the game drags past this many turns
 const TIER_ORDER = ['apex', 'gold', 'silver', 'bronze'];
@@ -305,7 +305,7 @@ C('emiliano','Emiliano, Null Imprint','apex','Obsidian',[3,4,4],'emiliano','Whil
 C('gogmagog',"Gogmagog, Justice's Mace",'apex','Snow',[3,4,3],'gogmagog','While on the board, all opponent\'s Acolytes lose their effects. Your own Gigantes keep theirs.',['gigante']);
 C('fenrir',"Fenrir, Shadow's Trail of Death",'apex','Obsidian',[0,0,5],'fenrir','When it moves, it may slide in a straight line as far as the Path allows. Passed Acolytes are pushed one square. Pushed off the Path onto unbuilt board means destroyed.');
 C('clarissa','Clarissa, Omniscient Gaze','apex','Obsidian',[4,4,4],'clarissa','While on the board, all unbuilt ground may be moved across by your Acolytes.');
-C('azrael','Azrael, Be Afraid of the Dark','apex','Snow',[0,2,2],'azrael','While on the board, when it would attack, first move it adjacent to any enemy Acolyte anywhere on the board.');
+C('azrael','Azrael the Fear of the Dark','apex','Snow',[0,2,2],'azrael','While on the board, when it would attack, first move it adjacent to any enemy Acolyte anywhere on the board.');
 // ---- Compendium additions: Snow / Obsidian
 C('fallen','The Fallen','apex','Obsidian',[6,6,6],'fallen','At the end of each of your turns, you must destroy one of their descended Acolytes (they may choose The Fallen itself), or The Fallen is destroyed.');
 C('hien','Hien the Fog of War','apex','Snow',[2,2,2],'hien','While on the board, all of your Acolytes are replaced by identical Fog of War tokens (your opponent cannot see which is which), but keep their Stats and Effects.');
@@ -329,7 +329,7 @@ C('gwaaganad','Gwaaganad the Peaceful and Painful Passing','gold','Gold',[4,2,2]
 C('heaven14','The 14th Heaven','gold','Gold',[1,2,2],'heaven14','While on the board, your Font gets +2 Movement (it can then move like an Acolyte).');
 C('lightning','The Disaster, Lightning, Thunder and Storm','gold','Gold',[3,2,2],'lightning','When descended, your other Acolytes in the same row or column get +1 Attack.',['disaster']);
 C('maverick','Maverick, Akimbo Gunslinger','gold','Gold',[2,2,2],'maverick','While on the board, may use each Attack and Movement result twice.');
-C('iliman','Iliman the Burgeoning Plague','gold','Gold',[1,0,0],'iliman','While on the board, all Acolytes of both players lose their effects.');
+C('iliman','Michael the Burgeoning Plague','gold','Gold',[1,0,0],'iliman','While on the board, all Acolytes of both players lose their effects.');
 C('shroud','The Sanctified Shroud','gold','Gold',[2,2,2],'shroud','When descended, your Font gains: the first time it would be destroyed, it survives and destroys the attacker. One at a time.');
 C('mutya','Mutya Broker of the Beyond','gold','Gold',[2,2,2],'mutya','When descended, replace this ability with any Acolyte\'s ability from either Elysium.');
 C('yan','Yan the Pioneering Pathfinder','gold','Gold',[1,2,2],'yan','When descended, you may move one unoccupied Pathway and place it as if it were a new Pathway of yours.');
@@ -408,7 +408,7 @@ C('zdenek','Zdenek the Brash Brawler','bronze','Bronze',[3,1,1],null,'No effect.
 C('alexa','Alexa, Feline Fancy','bronze','Bronze',[2,2,1],null,'No effect.');
 C('eggVile','The Egg of the Vile Serpent','bronze','Bronze',[0,0,0],'egg3','At the end of the 3rd of your turns it hatches and gains +3/+3/+3.',['egg']);
 C('brittan',"Brittan, Turtle's Defence",'bronze','Bronze',[1,1,4],null,'No effect.');
-C('niamh',"Niamh Lightning's Stride",'bronze','Bronze',[5,1,0],null,'No effect.');
+C('niamh','Niamh Lightning Stride','bronze','Bronze',[5,1,0],null,'No effect.');
 C('olwyn','Olwyn the Cursed Fourth Finger','bronze','Bronze',[1,4,3],'dblAtk','When attacked, double the attacker\'s Attack.',['gigante']);
 C('gianluca','Gianluca the Incensing Blackguard','bronze','Bronze',[2,1,1],'gianluca','While on the board, ALL Acolytes on this Pathway get -1/-1 Attack and Defence (including itself).');
 
@@ -2257,7 +2257,7 @@ function renderHome() {
     '<li><b>God\'s Descension.</b> If you roll three of the same result, you may give up all three to descend an Acolyte of any colour. Only the die matching that Acolyte\'s colour is removed from your dice pool.</li>' +
     '<li><b>Ritual Sacrifice.</b> Give up two matching Move or two matching Attack results to descend a Bronze Acolyte at random cost of a Bronze die.</li>' +
     '<li><b>Win</b> by destroying the enemy Font (Defence 0), by leaving the enemy with no Acolytes on the board once both sides have descended, or with a special Acolyte condition.</li>' +
-    '</ul><p class="note" style="margin-top:10px">Dice faces: Obsidian and Snow dice have 1 Descension, 3 Attack and 2 Movement. Gold dice have 1 Descension, 2 Attack and 3 Movement. Silver and Bronze dice have 2 Descension, 2 Attack and 2 Movement. The board is 13 by 12.</p></details></div>';
+    '</ul><p class="note" style="margin-top:10px">Dice faces: Obsidian and Snow dice have 1 Descension, 3 Attack and 2 Movement. Gold dice have 1 Descension, 2 Attack and 3 Movement. Silver and Bronze dice have 2 Descension, 2 Attack and 2 Movement. The board is 15 by 14.</p></details></div>';
 }
 
 function poolGridHtml() {
